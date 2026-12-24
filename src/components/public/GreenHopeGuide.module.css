@@ -1,0 +1,23 @@
+.guide .grid { grid-template-columns: repeat(auto-fit,minmax(min(100%, 240px),1fr)); margin-inline: 0; }
+.guide a:not(:global(.pw-button)) { text-decoration: underline; text-underline-offset: .15em; }
+.guide a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+.guide .context { margin-block: 1.5rem; padding: 1rem 1.15rem; border-inline-start: 3px solid #799074; }
+.guide .context h3 { margin: .25rem 0 .75rem; }
+.guide .context ul,.guide .steps { display: block; border: 0; padding-inline-start: 1.25rem; margin-block: .8rem; }
+.guide .context ul { list-style: disc; }
+.guide .steps { list-style: decimal; }
+.guide .context li,.guide .steps li { display: list-item; border: 0; padding: .3rem 0; font: inherit; line-height: 1.55; }
+.guide .steps li:not(:last-child) { margin-bottom: .35rem; }
+
+/* Editorial flow: these are guide paragraphs, not the legacy 6-step cards. */
+.guide .context li,.guide .steps li { min-height: 0; }
+.guide .context h3 { font-size: clamp(1.3rem,2vw,1.8rem); line-height: 1.2; }
+.guide .grid { width: 100%; margin-block: 1rem 1.5rem; }
+.guide .grid article { min-height: 0; padding: 1.25rem 1rem; }
+.guide .grid article h3 { margin: .6rem 0 0; font-size: clamp(1.25rem,2vw,1.7rem); line-height: 1.2; }
+.guide .grid article p { font-size: .95rem; line-height: 1.55; }
+.guide .context details { border-block-start: 1px solid var(--pw-line,#cbd0c2); }
+.guide .context details:last-of-type { border-block-end: 1px solid var(--pw-line,#cbd0c2); margin-bottom: 1rem; }
+.guide .context summary { min-height: 44px; padding: .8rem 0; cursor: pointer; color: var(--current-forest,#264a37); font-weight: 650; }
+.guide .context summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+.guide .context details p { margin: 0 0 .85rem 1rem; line-height: 1.55; }

@@ -11,19 +11,19 @@ export const metadata = {
 const FLOW = [
   ["Organizace nabídne přebytek", "Materiál, vybavení nebo jiný zdroj dostane srozumitelný popis a podmínky předání."],
   ["Škola popíše projektovou potřebu", "Potřeba vzniká z konkrétního projektu, ne z obecného katalogu přání."],
-  ["Pansofie hledá smysluplný překryv", "Matching má hledat významovou souvislost, ne pouze shodu jednoho slova."],
+  ["Návrh smysluplného překryvu", "Matching má hledat významovou souvislost, ne pouze shodu jednoho slova."],
   ["Lidé rozhodnou o dalším kroku", "Propojení je návrh. Rezervace, předání i další spolupráce zůstávají dobrovolné."],
 ];
 export default function InstitutionsPage() {
   return <PublicShell active="/instituce">
     <section className="pw-visual-hero pw-visual-hero--engine">
-      <div className="pw-visual-hero__copy"><p className="pw-eyebrow">ŠKOLY × ORGANIZACE</p><h1>Co jedné instituci přebývá, druhé může chybět.</h1><p>Školy mohou popsat skutečné projektové potřeby. Organizace mohou nabídnout čisté materiálové přebytky nebo kapacitu. Pansofie mezi nimi hledá smysluplný překryv.</p></div>
+      <div className="pw-visual-hero__copy"><p className="pw-eyebrow">ŠKOLY × ORGANIZACE</p><h1>Co jedné instituci přebývá, druhé může chybět.</h1><p>Školy mohou popsat skutečné projektové potřeby. Organizace mohou nabídnout čisté materiálové přebytky nebo kapacitu. V zamýšleném prototypu může Pansofie pomoci najít smysluplný překryv.</p></div>
       <div className="pw-visual-hero__engine"><PansofieVisualEngine mode="flow" kicker="ŠKOLY × ORGANIZACE" title="Matching jako návrh" detail="lidé rozhodují o skutečném předání" flow={["Nabídka","Potřeba","Překryv","Rozhodnutí"]}/></div>
     </section>
     <EditorialFeatureBand
       eyebrow="DRUHÁ ŠANCE PRO MATERIÁL"
       title="Druhý život materiálu začíná konkrétní potřebou, ne algoritmem."
-      text="Pansofie může propojit školní projekt s přebytkem firmy nebo organizace, ale konečné rozhodnutí zůstává na lidech. Matching pomáhá objevit souvislost, ne automaticky přesouvat věci ani vyrábět ESG zásluhy."
+      text="Pansofie může propojit školní projekt s přebytkem firmy nebo organizace, ale konečné rozhodnutí zůstává na lidech. Navrhovaný matching by pomohl objevit souvislost, ne automaticky přesouvat věci ani vyrábět ESG zásluhy."
       imageAlt="Město a příroda jako společný prostor pro udržitelné projekty"
       reverse
       items={[["Školní dílna", "Materiál pro bezpečný projekt s konkrétním zadáním."], ["Komunitní oprava", "Věci a díly, které mohou znovu sloužit."], ["Městské pěstování", "Nádoby, konstrukce a vybavení pro pilotní záhony."], ["Prototyp", "Zbytek materiálu jako vstup pro návrh a testování."]]}

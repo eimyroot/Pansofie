@@ -119,3 +119,17 @@ export const ROLE_COPY = {
 
 export const ECOSYSTEM_PRINCIPLE = "Učit se životem, tvořit společně a měnit svět malými konkrétními činy.";
 export const KNOWLEDGE_EXCHANGE = "Každý člověk něco umí a každý se může něco naučit.";
+
+// Editorial connections for the two verified portal guides. They are invitations to explore,
+// not claims that all 16 domains have deep practical content or that every reader must act.
+const PUBLIC_GUIDANCE_LINKS = Object.freeze([
+  { contexts: { domains: ["nature"], paths: ["meaning","mind"] }, href: "/green-hope#proc-rostlina", question: "Co rostlina potřebuje k životu?", why: "Světlo, voda a půda; jedna rostlina ukazuje, jak na sobě podmínky závisejí." },
+  { contexts: { domains: ["family","finance"], paths: ["relationships"] }, href: "/green-hope#souvislosti-rostliny", question: "Co můžeme zkusit společně, bez nákupu?", why: "Péče o rostlinu může spojit čas, zkušenosti a věci, které už máme." },
+  { contexts: { domains: ["finance","work","creation"], paths: ["prosperity","creativity","character"] }, href: "/urban-family-farm#maly-model", question: "Co stojí vytvořit jeden malý výrobek?", why: "Model čtyř porcí ukáže rozdíl mezi náklady, cenou a prací, která v nich nemusí být vidět." },
+  { contexts: { domains: ["nature","family","ethics"], paths: ["relationships","meaning"] }, href: "/urban-family-farm#pansoficke-bryle", question: "Co se skrývá za jednou porcí jídla?", why: "Od semínka a zdrojů přes dovednosti lidí až k volbě, co s výsledkem uděláme." },
+]);
+
+export function publicGuidanceFor(kind, id) {
+  if (kind !== "domains" && kind !== "paths") return [];
+  return PUBLIC_GUIDANCE_LINKS.filter(item => item.contexts[kind].includes(id)).map(({href,question,why}) => ({href,question,why}));
+}

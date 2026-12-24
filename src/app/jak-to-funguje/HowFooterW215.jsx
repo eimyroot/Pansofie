@@ -2,27 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Globe2, Heart, Leaf, Mail, UsersRound } from "lucide-react";
 import { BrandLockupV2 } from "../../components/public-v2/BrandLockupV2";
 
-const GROUPS = Object.freeze([
-  ["Objevuj", [
-    ["/jak-to-funguje", "Jak to funguje"], ["/7-cest", "7 cest"],
-    ["/16-oblasti", "16 oblastí"], ["/projekty", "Projekty"],
-    ["/pro-skoly", "Pro školy"], ["/pro-organizace", "Pro organizace"], ["/blog", "Blog"],
-  ]],
-  ["PANSOFIE YOUNG", [
-    ["/young", "Domov"], ["/young/objevuj", "Objevuj"], ["/young/mise", "Mise"],
-    ["/young/projekty", "Projekty"], ["/young/komunita", "Komunita"],
-    ["/young/jak-to-funguje", "Jak to funguje"],
-  ]],
-  ["PANSOFIE GO", [
-    ["/pansofie-go", "O aplikaci"], ["/pansofie-go", "Mise a mapa"],
-    ["/pansofie-go", "Projekty a týmy"], ["/pansofie-go", "Mentor a portfolio"],
-  ]],
-  ["Užitečné", [
-    ["/o-nas", "O nás"], ["/impact", "Dopad"], ["/pro-skoly", "Pro školy"],
-    ["/kontakt", "Kontakt"], ["/soukromi", "Soukromí"],
-    ["/pristupnost", "Přístupnost"],
-  ]],
-]);
+import { PUBLIC_FOOTER_V2 } from "../../domain/pansofie-public-v2";
 
 const VALUES = Object.freeze([
   {icon:Leaf,label:"Skutečné vzdělávání"},
@@ -39,14 +19,15 @@ export function HowFooterW215() {
         <p>Poznání, praxe, tvoření a komunita. Učíme se s respektem k lidem, přírodě a světu, ve kterém chceme žít.</p>
         <p className="ps2-how-footer__motto">Malé kroky,<br/>velké změny. ♡</p>
       </div>
-      {GROUPS.map(([title,links])=><nav className="ps2-how-footer__nav" aria-label={title} key={title}>
+      {PUBLIC_FOOTER_V2.map(([title,links])=><nav className="ps2-how-footer__nav" aria-label={title} key={title}>
         <h2>{title}</h2>
-        {links.map(([href,label],i)=><Link href={href} key={href+"-"+i}>{label}</Link>)}
+        {links.map(([href,label],i)=><Link href={href} key={href+"-"+i} aria-current={href === "/jak-to-funguje" ? "page" : undefined}>{label}</Link>)}
       </nav>)}
       <div className="ps2-how-footer__contact">
         <h2>Zůstaňme v kontaktu</h2>
         <p>Novinky, inspirace a příběhy ze světa PANSOFIE. Pro aktuální informace a spolupráci nás kontaktuj.</p>
         <Link className="ps2-how-footer__contact-cta" href="/kontakt"><Mail size={19} aria-hidden="true"/> Napiš nám <ArrowRight size={17} aria-hidden="true"/></Link>
+        <nav className="ps2-how-footer__nav" aria-label="Produkty Pansofie"><Link href="/young">Pansofie Young · Pro mladé</Link><Link href="/pansofie-go">Pansofie GO · Od poznání k činu</Link></nav>
         <div className="ps2-how-footer__values" aria-label="Hodnoty PANSOFIE">
           {VALUES.map(({icon:Icon,label})=><div key={label}><Icon size={25} strokeWidth={1.65} aria-hidden="true"/><span>{label}</span></div>)}
         </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PortalGuidanceLinks } from "../../components/public/PortalGuidanceLinks";
 import { ArrowRight, UserRound, Heart, Brain, HeartHandshake, UsersRound, House, Users, Leaf, Settings2, Coins, BriefcaseBusiness, Palette, Landmark, Scale, Flag, Sun } from "lucide-react";
 import { PublicShellV2 } from "../../components/public-v2/PublicShellV2";
 import { DOMAIN_DETAILS } from "../../domain/pansofie-content";
@@ -78,6 +79,7 @@ export default function DomainsPage() {
               <div className="ps2-domains__card-copy">
                 <h3>{index+1}. {domain.label}</h3>
                 <p>{domain.summary}</p>
+                <PortalGuidanceLinks kind="domains" id={domain.id}/>
                 <details className="ps2-domains__card-more">
                   <summary aria-label={"Více o oblasti "+domain.label}><ArrowRight size={16} aria-hidden="true"/></summary>
                   <p>{domain.detail}</p>

@@ -45,7 +45,7 @@ test("W2.14 implements all six requested mockup sections with 16 photo tile slot
  assert.match(source,/row\*100\/3/);
 });
 test("W2.14 links are real routable CTA targets, never inert # placeholders",()=>{
- const targets=["/blog","/16-oblasti","/labs","/komunita","/projekty","/o-nas","/young","/pansofie-go","/pro-skoly","/family-team","/green-hope","/kontakt"];
+ const targets=["/16-oblasti","/labs","/komunita","/projekty","/o-nas","/young","/pansofie-go","/pro-skoly","/family-team","/green-hope","/kontakt"];
  for(const path of targets){
   assert.ok(source.includes('"'+path+'"'),"CTA target missing "+path);
   assert.ok(existsSync("src/app"+path+"/page.jsx"),"CTA route missing "+path);

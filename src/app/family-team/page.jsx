@@ -14,7 +14,7 @@ const PRINCIPLES = [
 ];
 
 export default function FamilyTeamPage() {
-  return <ProgramStoryPage active="/projekty" current="/family-team" eyebrow="FAMILY TEAM" title="Rodina není jen publikum. Může být tým." lead="Family Team dává rodinám společný prostor pro mise, projekty, učení a reflexi, ale zachovává vlastní identitu a bezpečí každého člena." introTitle="Společná zkušenost může být silnější než další rodinný kalendář." intro="Pansofie pracuje s rodinou jako přirozeným místem spolupráce, odpovědnosti a předávání dovedností. Nejde o kontrolní panel rodiče nad dítětem, ale o bezpečný sdílený kontext." editorialFeature={{
+  return <ProgramStoryPage active="/projekty" current="/family-team" eyebrow="FAMILY TEAM" documentaryImage="/assets/brand-v2/editorial/project-family-team.webp" imageAlt="AI ilustrace rodiny a více generací tvořících společný projekt" title="Rodina není jen publikum. Může být tým." lead="Family Team dává rodinám společný prostor pro mise, projekty, učení a reflexi, ale zachovává vlastní identitu a bezpečí každého člena." introTitle="Společná zkušenost může být silnější než další rodinný kalendář." intro="Pansofie pracuje s rodinou jako přirozeným místem spolupráce, odpovědnosti a předávání dovedností. Nejde o kontrolní panel rodiče nad dítětem, ale o bezpečný sdílený kontext." editorialFeature={{
     eyebrow: "RODINA JAKO PRVNÍ TÝM",
     title: "Společný projekt není sdílený účet.",
     text: "Family Team propojuje čas, dovednosti, péči a společné cíle, ale každý člen zůstává samostatnou identitou s vlastním soukromím a přiměřenými oprávněními. Rodina může něco tvořit společně, aniž by se z ní stal jeden účet nebo kontrolní panel.",

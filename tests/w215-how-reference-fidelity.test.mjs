@@ -36,7 +36,7 @@ test("W2.15 honors photographed mockup, full newsletter-free functional footer, 
   assert.match(page,/alt="Pansofie Method: šest fází Poznej/);
   assert.match(page,/footer=\{<HowFooterW215\/>\}/);
   assert.match(shell,/footer = null/);
-  assert.match(shell,/footer \?\? <PublicFooterV2\/>/);
+  assert.match(shell,/footer \?\? <PublicFooterV2 currentPath=\{currentPath\}\/>/);
   assert.doesNotMatch(footer,/<form\b|<input\b|<button\b/);
   assert.match(footer,/href="\/kontakt"/);
 });

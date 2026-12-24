@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PortalGuidanceLinks } from "../../components/public/PortalGuidanceLinks";
 import { ArrowDown, ArrowRight, Heart, BookOpen, ShieldCheck, UsersRound, Palette, Wallet, Sprout, Leaf, Search, GraduationCap, HandHeart, Check } from "lucide-react";
 import { PublicShellV2 } from "../../components/public-v2/PublicShellV2";
 import { DEVELOPMENT_PATHS } from "../../domain/learning-core";
@@ -116,7 +117,7 @@ export default function PathsPage() {
             const Icon = path.icon;
             return <article id={"detail-"+path.id} key={path.id}>
               <span className={"ps2-paths__details-icon ps2-paths__tone--"+path.tone}><Icon size={20} aria-hidden="true"/></span>
-              <div><span className="ps2-paths__detail-number">{String(i+1).padStart(2,"0")}</span><h3>{path.label}</h3><p>{path.copy}</p></div>
+              <div><span className="ps2-paths__detail-number">{String(i+1).padStart(2,"0")}</span><h3>{path.label}</h3><p>{path.copy}</p><PortalGuidanceLinks kind="paths" id={path.id}/></div>
             </article>;
           })}
         </div>
