@@ -28,14 +28,14 @@ export default function LibraryPage() {
       text="Knihovna má postupně spojovat návody, zkušenosti, zdroje a reflexe tak, aby šly bezpečně přenést do jiné rodiny, školy nebo komunity. Dokud konkrétní materiál není publikovaný a ověřený, Pansofie ho za hotový zdroj nevydává."
       imageAlt="Městská komunita jako prostor pro sdílení zkušeností a znalostí"
       items={[["Návod", "Postup, který lze pochopit, upravit a znovu použít."], ["Příklad", "Konkrétní situace s jasným kontextem, ne univerzální recept."], ["Reflexe", "Co fungovalo, co ne a co je dobré vědět příště."], ["Zdroj", "Dohledatelný podklad oddělený od názoru nebo modelového příkladu."]]}
-      link={{ href: "/blog", label: "Přejít na blog a zdroje" }}
+      link={{ href: "/16-oblasti", label: "Procházet témata" }}
     />
     <section className="pw-resource-grid">
       {ITEMS.map(([label,title,text], index) => <article className="pw-resource-card pw-resource-card--text" key={title}><div><span>{String(index+1).padStart(2,"0")} · {label}</span><h2>{title}</h2><p>{text}</p></div></article>)}
     </section>
     <section className="pw-next">
       <div><p className="pw-eyebrow">KNIHOVNA ROSTE POSTUPNĚ</p><h2>Nejdřív struktura. Potom skutečné zdroje.</h2><p>Tato stránka zatím představuje tematické formáty a příklady z produktového modelu. Neoznačuje je za publikované články nebo ověřené externí zdroje.</p></div>
-      <Link className="pw-button pw-button--dark" href="/blog">Přejít na blog a zdroje</Link>
+      <Link className="pw-button pw-button--dark" href="/16-oblasti">Procházet témata</Link>
     </section>
   </PublicShell>;
 }

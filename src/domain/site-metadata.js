@@ -10,7 +10,7 @@ export const PUBLIC_SITEMAP_PATHS = Object.freeze([
   "/pro-skoly", "/pro-organizace", "/pro-koho", "/knihovna", "/vize",
   "/osobni-rust", "/digitalni-kompost", "/mapa-kolobehu", "/instituce",
   "/sit", "/komunita", "/partneri", "/dobrovolnictvi", "/partnerstvi", "/labs",
-  "/mapa", "/blog", "/kontakt", "/pansofie-go", "/mise/rostlina",
+  "/mapa", "/kontakt", "/pansofie-go", "/mise/rostlina",
   "/young", "/young/objevuj", "/young/mise", "/young/projekty",
   "/young/komunita", "/young/jak-to-funguje",
 ]);

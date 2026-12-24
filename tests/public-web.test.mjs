@@ -51,10 +51,11 @@ test("M6 promotes the public homepage and key discovery routes to App Router", (
 
 test("new public shell uses Next navigation rather than the legacy React Router", () => {
   const shell = readFileSync("src/components/public/PublicShell.jsx", "utf8");
-  assert.match(shell, /from "next\/link"/);
+  assert.match(shell, /PublicHeaderV2/);
+  assert.match(readFileSync("src/components/public-v2/PublicHeaderV2.jsx","utf8"), /from "next\/link"/);
   assert.doesNotMatch(shell, /react-router-dom|BrowserRouter/);
-  assert.match(shell, /Pansofie Young/);
-  assert.match(shell, /Pansofie GO/);
+  assert.match(readFileSync("src/components/public-v2/PublicFooterV2.jsx","utf8"), /Pansofie Young/);
+  assert.match(readFileSync("src/components/public-v2/PublicHeaderV2.jsx","utf8"), /Pansofie GO/);
 });
 test("public homepage renders canonical 16 areas, seven paths and six-phase method", () => {
   assert.equal(DOMAIN_DETAILS.length, 16);
@@ -363,14 +364,16 @@ test("M6.13 closes MAIN public navigation, accessibility semantics and crawler b
   const go = readFileSync("src/app/pansofie-go/page.jsx", "utf8");
   const robots = readFileSync("src/app/robots.js", "utf8");
 
+  const footerModel=readFileSync("src/domain/pansofie-public-v2.js","utf8");
+  const footer=readFileSync("src/components/public-v2/PublicFooterV2.jsx","utf8");
   for (const group of ["Poznat Pansofii", "Praxe a projekty", "Lidé a organizace", "Důvěra a informace"]) {
-    assert.match(shell, new RegExp(group));
+    assert.match(footerModel, new RegExp(group));
   }
   for (const href of ["/green-hope", "/urban-family-farm", "/family-team", "/digitalni-kompost", "/mapa-kolobehu", "/instituce", "/osobni-rust", "/kontakt"]) {
-    assert.match(shell, new RegExp(`\\["${href.replaceAll("/", "\\/")}"`));
+    assert.ok(footerModel.includes('["'+href+'"'));
   }
-  assert.match(shell, /aria-current=\{current === href \? "page" : undefined\}/);
-  assert.match(shell, /aria-label="Mapa veřejné Pansofie"/);
+  assert.match(footer, /aria-current=\{pathMatches\(currentPath, href\) \? "page" : undefined\}/);
+  assert.match(footer, /aria-label="Mapa veřejné Pansofie"/);
   assert.match(story, /current=\{current \|\| active\}/);
 
   assert.match(readFileSync("src/app/green-hope/page.jsx", "utf8"), /active="\/projekty" current="\/green-hope"/);
@@ -388,35 +391,29 @@ test("M6.13 closes MAIN public navigation, accessibility semantics and crawler b
 
 
 test("M6.14 makes public navigation match the approved public menu and separates GO as a geolocation game", () => {
-  const shell = readFileSync("src/components/public/PublicShell.jsx", "utf8");
-  const css = readFileSync("src/app/public-pansofie.css", "utf8");
-  const navModel = shell.slice(shell.indexOf("const PUBLIC_NAV_GROUPS"), shell.indexOf("const FOOTER_GROUPS"));
-  const headerActions = shell.slice(shell.indexOf('<nav className="pw-actions"'), shell.indexOf('<details className="pw-menu">'));
+  const header = readFileSync("src/components/public-v2/PublicHeaderV2.jsx","utf8");
+  const model = readFileSync("src/domain/pansofie-public-v2.js","utf8").split("export const PUBLIC_NAV_V2")[1].split("export const GREEN_HOPE")[0];
+  const css = readFileSync("src/app/pansofie-v2.css","utf8");
+  for (const label of ["Objevuj","Projekty","Komunita","Pro koho","Zapoj se","O Pansofii","7 cest","16 oblastí","Přehled projektů","Green Hope","Urban Family Farm","Digitální kompost","Labs","Síť","Pro školy","Pro organizace","Partneři","Dobrovolnictví","Partnerství","Kontakt"]) assert.ok(model.includes(label),label);
+  assert.match(header,/Domů/);
+  assert.doesNotMatch(model,/Články|\/blog|pansofie-go|young/i);
+  assert.match(header,/Pansofie GO/);
+  assert.match(header,/Geolokační hra/);
+  assert.match(header,/Přihlásit se/);
+  assert.match(header,/<details/);
+  assert.match(header,/Escape/);
+  assert.match(css,/\.ps2-nav__group\[open\]/);
+  assert.match(css,/max-height:calc\(100dvh - 72px\)/);
 
-  for (const label of ["Domů", "Objevuj", "Projekty", "Komunita", "Zapoj se"]) assert.match(navModel, new RegExp(label));
-  for (const label of ["O Pansofii", "7 cest", "16 oblastí", "Články", "Přehled projektů", "Green Hope", "Urban Family Farm", "Digitální kompost", "Labs", "Komunita", "Síť", "Pro školy", "Pro organizace", "Partneři", "Dobrovolnictví", "Partnerství", "Kontakt"]) assert.match(navModel, new RegExp(label));
-  assert.doesNotMatch(navModel, /pansofie-go|young/i);
-  assert.doesNotMatch(headerActions, /href="\/young"/);
-  assert.match(shell, /pw-go-launch/);
-  assert.match(shell, /Pansofie GO/);
-  assert.match(shell, /Geolokační hra/);
-  assert.match(shell, /Přihlásit se/);
-  assert.match(shell, /pw-menu__group-title/);
-  assert.match(css, /\.pw-nav-group:focus-within \.pw-nav-panel/);
-  assert.match(css, /max-height: calc\(100vh - 88px\)/);
 });
 
 test("M6.15 gives every approved public navigation destination a real page and stable active context", () => {
-  const shell = readFileSync("src/components/public/PublicShell.jsx", "utf8");
-  const navModel = shell.slice(shell.indexOf("const PUBLIC_NAV_GROUPS"), shell.indexOf("const FOOTER_GROUPS"));
-
-  for (const [label, href] of [["Objevuj", "/o-nas"], ["Projekty", "/projekty"], ["Komunita", "/komunita"], ["Zapoj se", "/dobrovolnictvi"]]) {
-    assert.match(navModel, new RegExp(`label: "${label}", href: "${href.replaceAll("/", "\\/")}"`));
+  const navModel = readFileSync("src/domain/pansofie-public-v2.js","utf8").split("export const PUBLIC_NAV_V2")[1].split("export const GREEN_HOPE")[0];
+  for (const [label, href] of [["Objevuj","/o-nas"],["Projekty","/projekty"],["Komunita","/komunita"],["Pro koho","/pro-koho"],["Zapoj se","/dobrovolnictvi"]]) {
+    assert.ok(navModel.includes('label: "'+label+'"'));
+    assert.ok(navModel.includes('href: "'+href+'"'));
   }
-  assert.match(navModel, /label: "Projekty"[^\n]*\/labs/);
-  assert.match(navModel, /label: "Komunita"[^\n]*\/partneri/);
-  assert.match(navModel, /label: "Zapoj se"[^\n]*\/dobrovolnictvi[^\n]*\/partnerstvi[^\n]*\/kontakt/);
-
+  for(const href of ["/labs","/partneri","/dobrovolnictvi","/partnerstvi","/kontakt"]) assert.ok(navModel.includes(href));
   for (const route of ["o-nas", "7-cest", "16-oblasti", "blog", "projekty", "green-hope", "urban-family-farm", "digitalni-kompost", "labs", "komunita", "sit", "pro-skoly", "pro-organizace", "partneri", "dobrovolnictvi", "partnerstvi", "kontakt"]) {
     const source = readFileSync(`src/app/${route}/page.jsx`, "utf8");
     assert.match(source, new RegExp(`(?:active|current|currentPath)="\\/${route}"`), `${route} should expose its public navigation context`);

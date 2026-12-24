@@ -45,7 +45,7 @@ const PROGRAMS = Object.freeze([
   {
     title: "Digitální kompost",
     eyebrow: "Materiály v oběhu",
-    text: "Využitelné zbytkové materiály firem propojujeme s blízkými školami pro tvoření, opravy a praktickou výuku.",
+    text: "Cílem je propojit využitelné materiálové přebytky firem s blízkými školami pro praktickou výuku a tvoření.",
     href: "/digitalni-kompost",
     status: "PROTOTYPE",
     variant: "circular",
@@ -225,7 +225,7 @@ const PROGRAM_SPOTLIGHTS = Object.freeze([
 ]);
 const PROGRAM_PHOTOS = Object.freeze({
   nature: "project-green-hope.webp", farm: "path-prosperity.webp",
-  circular: "path-creativity.webp", lab: "path-mind.webp",
+  circular: "/assets/brand-v2/editorial/project-digitalni-kompost.webp", lab: "/assets/brand-v2/editorial/project-labs.webp",
   family: "hero-main.webp", knowledge: "path-relationships.webp"
 });
 function ProgramsSection() {
@@ -242,7 +242,7 @@ function ProgramsSection() {
       <div className="ps2-w27-programs__grid">
         {all.map((program) => <Link href={program.href} key={program.title} className={"ps2-w27-program ps2-w27-program--" + program.variant}>
           <div className="ps2-w27-program__photo">
-            <Image src={"/assets/brand-v2/editorial/" + (program.photo || PROGRAM_PHOTOS[program.variant])}
+            <Image src={(program.photo || PROGRAM_PHOTOS[program.variant]).startsWith("/") ? (program.photo || PROGRAM_PHOTOS[program.variant]) : "/assets/brand-v2/editorial/" + (program.photo || PROGRAM_PHOTOS[program.variant])}
               alt={"AI ilustrační fotografie k tématu " + program.title} fill sizes="(max-width: 680px) 100vw, (max-width: 1100px) 50vw, 33vw"/>
           </div>
           <div className="ps2-w27-program__content">
@@ -255,7 +255,7 @@ function ProgramsSection() {
         <article className="ps2-w28-family" aria-labelledby="ps2-w28-family-heading">
           <span id="rodina" className="ps2-w27-anchor" />
           <span id="komunita" className="ps2-w27-anchor" />
-          <Image src="/assets/brand-v2/editorial/hero-main.webp" alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 980px) 50vw, 66vw"/>
+          <Image src="/assets/brand-v2/editorial/project-family-team.webp" alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 980px) 50vw, 66vw"/>
           <div className="ps2-w28-family__content">
             <p className="ps2-w27-program__eyebrow">Rodina, generace a společné učení</p>
             <h3 id="ps2-w28-family-heading">Family Team <span>&amp;</span> Knowledge Exchange</h3>
@@ -338,7 +338,7 @@ export function HomePageV2() {
           <Link className="ps2-button ps2-button--secondary" href="/jak-to-funguje"><PlayCircle size={18}/> Jak to funguje</Link>
         </div>
       </div>
-      <blockquote className="ps2-mockup-hero__quote"><p>„Všechno souvisí<br/>se vším.“</p><cite>J. A. KOMENSKÝ</cite></blockquote>
+      <aside className="ps2-mockup-hero__quote" aria-label="Motto Pansofie"><p>Všechno souvisí<br/>se vším.</p><span className="ps2-mockup-hero__motto-label">MOTTO PANSOFIE</span></aside>
       <span className="ps2-mockup-hero__credit">AI-generovaná ilustrační fotografie</span>
     </section>
 

@@ -1,81 +1,14 @@
-import Image from "next/image";
-import Link from "next/link";
-
-const PUBLIC_NAV_GROUPS = [
-  { label: "Domů", href: "/", match: ["/"], items: [] },
-  { label: "Objevuj", href: "/o-nas", match: ["/o-nas", "/7-cest", "/16-oblasti", "/blog"], items: [["/o-nas", "O Pansofii"], ["/7-cest", "7 cest"], ["/16-oblasti", "16 oblastí"], ["/blog", "Články"]] },
-  { label: "Projekty", href: "/projekty", match: ["/projekty", "/green-hope", "/urban-family-farm", "/digitalni-kompost", "/labs"], items: [["/projekty", "Přehled projektů"], ["/green-hope", "Green Hope"], ["/urban-family-farm", "Urban Family Farm"], ["/digitalni-kompost", "Digitální kompost"], ["/labs", "Labs"]] },
-  { label: "Komunita", href: "/komunita", match: ["/komunita", "/sit", "/pro-skoly", "/pro-organizace", "/partneri"], items: [["/komunita", "Komunita"], ["/sit", "Síť"], ["/pro-skoly", "Pro školy"], ["/pro-organizace", "Pro organizace"], ["/partneri", "Partneři"]] },
-  { label: "Zapoj se", href: "/dobrovolnictvi", match: ["/dobrovolnictvi", "/partnerstvi", "/kontakt"], items: [["/dobrovolnictvi", "Dobrovolnictví"], ["/partnerstvi", "Partnerství"], ["/kontakt", "Kontakt"]] },
-];
-
-const FOOTER_GROUPS = [
-  ["Poznat Pansofii", [["/jak-to-funguje", "Jak to funguje"], ["/16-oblasti", "16 oblastí"], ["/7-cest", "7 cest"], ["/vize", "Vize"], ["/knihovna", "Knihovna"], ["/blog", "Blog"]]],
-  ["Praxe a projekty", [["/projekty", "Projekty"], ["/green-hope", "Green Hope"], ["/urban-family-farm", "Urban Family Farm"], ["/family-team", "Family Team"], ["/digitalni-kompost", "Materiály v oběhu"], ["/mapa-kolobehu", "Mapa koloběhu"], ["/mapa", "Mapa"]]],
-  ["Lidé a organizace", [["/pro-koho", "Pro koho"], ["/pro-skoly", "Pro školy"], ["/pro-organizace", "Pro organizace"], ["/instituce", "Instituce"], ["/sit", "Síť a komunita"], ["/osobni-rust", "Knowledge Exchange"], ["/kontakt", "Kontakt"]]],
-  ["Důvěra a informace", [["/o-nas", "O nás"], ["/impact", "Dopad"], ["/soukromi", "Soukromí"], ["/podminky", "Podmínky"], ["/cookies", "Cookies"], ["/pravidla-komunity", "Pravidla komunity"], ["/pristupnost", "Přístupnost"], ["/bezpecnost", "Bezpečnost"]]],
-];
-
-function groupIsActive(group, active, current) {
-  return group.match.includes(current) || group.match.includes(active);
-}
+import { PublicHeaderV2 } from "../public-v2/PublicHeaderV2";
+import { PublicFooterV2 } from "../public-v2/PublicFooterV2";
+import { PublicBackToTop } from "../public-v2/PublicBackToTop";
 
 export function PublicShell({ children, active = "", current = active }) {
-  return <div className="pw-site">
+  // Retain legacy body typography and existing anchor; only shared public chrome changes.
+  return <div className="pw-site" id="ps2-top" tabIndex={-1}>
     <a className="skip-link" href="#obsah">Přejít na obsah</a>
-    <header className="pw-header">
-      <div className="pw-header__inner">
-        <Link className="pw-brand" href="/" aria-label="Pansofie, úvodní stránka">
-          <span className="pw-brand__mark" aria-hidden="true"><Image src="/assets/current/icons/brand-mark.svg" alt="" width={20} height={20}/></span>
-          <span><strong>Pansofie</strong><small>Lidé · vědění · kontext · změna</small></span>
-        </Link>
-        <nav className="pw-nav" aria-label="Hlavní navigace">
-          {PUBLIC_NAV_GROUPS.map((group) => <div key={group.label} className={`pw-nav-group${groupIsActive(group, active, current) ? " is-active" : ""}`}>
-            <Link className="pw-nav-group__link" aria-current={current === group.href ? "page" : undefined} href={group.href}>{group.label}</Link>
-            {group.items.length > 0 && <div className="pw-nav-panel">
-              <span className="pw-nav-panel__eyebrow">{group.label}</span>
-              {group.items.map(([href, label]) => <Link key={href} aria-current={current === href ? "page" : undefined} href={href}>{label}</Link>)}
-            </div>}
-          </div>)}
-        </nav>
-        <nav className="pw-actions" aria-label="Produkty a účet">
-          <Link className={`pw-go-launch${active === "/pansofie-go" ? " is-active" : ""}`} aria-current={current === "/pansofie-go" ? "page" : undefined} href="/pansofie-go"><span>Pansofie GO</span><small>Geolokační hra</small></Link>
-          <Link className="pw-login" href="/login">Přihlásit se</Link>
-        </nav>
-        <details className="pw-menu">
-          <summary aria-label="Otevřít navigaci">Menu</summary>
-          <nav aria-label="Mobilní navigace">
-            {PUBLIC_NAV_GROUPS.map((group) => <div className="pw-menu__group" key={group.label}>
-              <Link className="pw-menu__group-title" aria-current={current === group.href ? "page" : undefined} href={group.href}>{group.label}</Link>
-              {group.items.map(([href, label]) => <Link key={href} aria-current={current === href ? "page" : undefined} href={href}>{label}</Link>)}
-            </div>)}
-            <div className="pw-menu__products">
-              <Link className="pw-menu__go" aria-current={current === "/pansofie-go" ? "page" : undefined} href="/pansofie-go"><span>Pansofie GO</span><small>Geolokační hra</small></Link>
-              <Link href="/login">Přihlásit se</Link>
-            </div>
-          </nav>
-        </details>
-      </div>
-    </header>
+    <PublicHeaderV2 currentPath={current}/>
     <main id="obsah">{children}</main>
-    <footer className="pw-footer">
-      <div className="pw-footer__top">
-        <div className="pw-footer__statement">
-          <strong>Pansofie</strong>
-          <p>Učit se životem, tvořit společně a měnit svět malými konkrétními činy.</p>
-        </div>
-        <nav className="pw-footer__products" aria-label="Produkty Pansofie">
-          <Link aria-current={current === "/young" ? "page" : undefined} href="/young"><span>Pro mladé</span><b>Pansofie Young</b></Link>
-          <Link aria-current={current === "/pansofie-go" ? "page" : undefined} href="/pansofie-go"><span>Od poznání k činu</span><b>Pansofie GO</b></Link>
-        </nav>
-      </div>
-      <div className="pw-footer__nav" aria-label="Mapa veřejné Pansofie">
-        {FOOTER_GROUPS.map(([group, links]) => <nav key={group} aria-label={group}>
-          <strong>{group}</strong>
-          {links.map(([href, label]) => <Link key={href} aria-current={current === href ? "page" : undefined} href={href}>{label}</Link>)}
-        </nav>)}
-      </div>
-      <div className="pw-footer__bottom"><span>© Pansofie</span><span>Veřejná Pansofie · poznání, praxe a souvislosti</span></div>
-    </footer>
+    <PublicBackToTop/>
+    <PublicFooterV2 currentPath={current}/>
   </div>;
 }

@@ -1,4 +1,4 @@
-.ps2-site {
+.ps2-site, .ps2-header, .ps2-footer, .ps2-back-to-top {
   --ps2-deep-green: #1B4D3A;
   --ps2-moss: #6B8B58;
   --ps2-sage: #A7B99A;
@@ -16,6 +16,9 @@
   --ps2-radius-md: 20px;
   --ps2-radius-lg: 30px;
   --ps2-shadow: 0 20px 56px rgba(27, 77, 58, 0.10);
+}
+
+.ps2-site {
   min-height: 100vh;
   background: var(--ps2-cream);
   color: var(--ps2-anthracite);
@@ -2849,7 +2852,7 @@
   text-shadow: 0 2px 10px rgba(0,0,0,.6);
 }
 .ps2-mockup-hero__quote p { font-family: var(--ps2-display); font-size: clamp(1.1rem, 2vw, 2.1rem); font-style: italic; line-height: 1.25; }
-.ps2-mockup-hero__quote cite { display: block; margin-top: 9px; font-size: .7rem; font-style: normal; letter-spacing: .13em; }
+.ps2-mockup-hero__quote .ps2-mockup-hero__motto-label { display: block; margin-top: 9px; font-size: .7rem; font-style: normal; letter-spacing: .13em; }
 .ps2-mockup-hero__credit { position: absolute; right: 12px; bottom: 8px; color: #fff; font-size: .61rem; text-shadow: 0 1px 5px #000; }
 .ps2-home-pillars.ps2-home-pillars--mockup { padding: 0 0 20px; background: #fffdf6; }
 .ps2-mockup-pillars { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 0; padding: 23px 0 18px; }
@@ -2901,7 +2904,7 @@
   .ps2-mockup-hero__lead { margin-top: 15px !important; font-size: .86rem; max-width: 27ch; }
   .ps2-mockup-hero__quote { top: auto; right: 18px; bottom: 38px; }
   .ps2-mockup-hero__quote p { font-size: 1.1rem; }
-  .ps2-mockup-hero__quote cite { font-size: .58rem; }
+  .ps2-mockup-hero__quote .ps2-mockup-hero__motto-label { font-size: .58rem; }
   .ps2-mockup-hero__actions { margin-top: 19px; }
   .ps2-mockup-hero__actions .ps2-button { font-size: .78rem; padding: 9px 14px; }
   .ps2-mockup-pillars { grid-template-columns: 1fr; padding: 14px 0; }
@@ -3009,7 +3012,7 @@
 .ps2-mockup-pillars .ps2-mockup-pillar-icon--tree img{width:66px;height:66px;object-fit:contain}
 .ps2-mockup-hero__quote{max-width:260px;padding:16px 20px;border:1px solid rgba(255,255,255,.20);border-radius:14px;background:linear-gradient(120deg,rgba(10,35,27,.82),rgba(10,35,27,.63));box-shadow:0 12px 28px rgba(0,0,0,.14);text-shadow:0 2px 5px rgba(0,0,0,.75)}
 .ps2-mockup-hero__quote p{color:#fffefa}
-.ps2-mockup-hero__quote cite{color:#f8f3dc;font-weight:700}
+.ps2-mockup-hero__quote .ps2-mockup-hero__motto-label{color:#f8f3dc;font-weight:700}
 .ps2-home-story__copy .ps2-relation{background:#194a38;color:#fffdf3;border:1px solid rgba(248,251,240,.14);box-shadow:0 18px 38px rgba(20,52,40,.13)}
 .ps2-home-story__copy .ps2-relation .ps2-relation__meta{color:#e9f1e4}
 .ps2-home-story__copy .ps2-relation h3{color:#fffdf4}
@@ -3380,3 +3383,64 @@
   .ps2-back-to-top { right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); width: 48px; height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) { .ps2-back-to-top { transition: none; } }
+
+/* PORTAL-04: one public chrome, preserve each page's editorial body and approved artwork. */
+.ps2-header {position:sticky;top:0;z-index:80;font-family:var(--ps2-sans);color:var(--ps2-anthracite);backdrop-filter:blur(14px);}
+.ps2-header a,.ps2-footer a {text-decoration:none;}
+.ps2-header .ps2-nav__top {margin:0;list-style:none;cursor:pointer;gap:.25rem;white-space:nowrap;position:relative;}
+.ps2-nav__top::-webkit-details-marker {display:none;}
+.ps2-header .ps2-nav__group:hover .ps2-nav__panel,.ps2-header .ps2-nav__group:focus-within .ps2-nav__panel {display:none;}
+.ps2-header .ps2-nav__group[open] .ps2-nav__panel {display:grid;max-height:calc(100dvh - 100px);overflow-y:auto;}
+.ps2-header .ps2-nav__panel a,.ps2-header .ps2-mobile-menu__group a {min-height:44px;display:flex;align-items:center;}
+.ps2-header .ps2-nav__panel a[aria-current="page"],.ps2-header .ps2-mobile-menu a[aria-current="page"] {text-decoration:underline;text-underline-offset:.2em;color:var(--ps2-deep-green);font-weight:750;}
+.ps2-header .ps2-go-link {background:transparent;color:var(--ps2-deep-green)!important;border:1px solid var(--ps2-deep-green);}
+.ps2-header .ps2-go-link small {display:block;font-size:.62rem;font-weight:600;}
+.ps2-header .ps2-go-link[aria-current="page"] {box-shadow:0 0 0 2px var(--ps2-sage);}
+.ps2-header :focus-visible {outline:3px solid #6b8b58;outline-offset:3px;}
+.ps2-footer :focus-visible {outline:3px solid #d7b899;outline-offset:3px;}
+.ps2-footer {font-family:var(--ps2-sans);}
+.ps2-footer .ps2-footer__lead h2 {font-family:var(--ps2-display);font-weight:500;letter-spacing:-.025em;color:inherit;}
+.ps2-footer .ps2-footer__products a {color:#fff;}
+.ps2-footer .ps2-footer__map a[aria-current="page"] {text-decoration:underline;text-underline-offset:.2em;}
+.ps2-header .ps2-mobile-menu__group {display:block;border-top:1px solid var(--ps2-line);}
+.ps2-header .ps2-mobile-menu__group > summary {display:flex;justify-content:space-between;align-items:center;border:0;border-radius:0;font-size:.92rem;min-height:44px;padding:.4rem 0;}
+.ps2-header .ps2-mobile-menu__group.is-active > summary {color:#1b4d3a;text-decoration:underline;text-underline-offset:.2em;}
+.ps2-header .ps2-mobile-menu__links {padding:0 .7rem .45rem;}
+.ps2-header .ps2-mobile-menu__group[open] > summary span {transform:rotate(180deg);}
+.ps2-header .ps2-mobile-menu > nav {max-height:calc(100dvh - 82px);overflow-y:auto;}
+@media (max-width:760px){.ps2-header .ps2-mobile-menu > nav {max-height:calc(100dvh - 72px);}}
+
+/* Project detail: editorial photo first, existing relational illustration remains an explanatory section. */
+.pw-site .pw-visual-hero--documentary {grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);min-height:0;background:#faf7ef;}
+.pw-site .pw-visual-hero--documentary .pw-visual-hero__copy {padding:clamp(35px,5vw,76px);}
+.pw-site .pw-visual-hero--documentary h1 {font-size:clamp(3rem,5.5vw,5.8rem);line-height:1;}
+.pw-project-hero-photo {position:relative;margin:0;min-height:550px;overflow:hidden;background:#dbe3d5;}
+.pw-project-hero-photo img {object-fit:cover;object-position:center;}
+.pw-project-hero-photo figcaption {position:absolute;z-index:1;right:16px;bottom:16px;margin:0;padding:9px 13px;color:#173027;background:#faf7ef;border-radius:4px;font-size:.73rem;line-height:1.35;max-width:calc(100% - 32px);}
+.pw-project-flow {width:min(1280px,calc(100% - 48px));display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,70px);margin:3rem auto;}
+.pw-project-flow h2 {font-size:clamp(2rem,4vw,3.8rem);line-height:1.1;margin:.6rem 0;}
+.pw-project-flow > div > p:last-child {color:#626960;font-size:1rem;line-height:1.65;}
+@media(max-width:980px){.pw-site .pw-visual-hero--documentary {grid-template-columns:1fr;}.pw-project-hero-photo {min-height:clamp(280px,54vw,500px);}.pw-project-flow {grid-template-columns:1fr;}}
+@media(max-width:640px){.pw-site .pw-visual-hero--documentary .pw-visual-hero__copy {padding:30px 24px;}.pw-site .pw-visual-hero--documentary h1 {font-size:clamp(2.5rem,11vw,3.6rem);}.pw-project-hero-photo {min-height:320px;}.pw-project-flow {width:calc(100% - 32px);}}
+
+/* PORTAL-05: photo-led public program pages; previous visual identities retained. */
+.pw-site .pw-compost-hero h1{font-size:clamp(2.55rem,4.7vw,4.9rem);line-height:1.04;}
+.pw-site .pw-compost-flow{scroll-margin-top:100px;margin-block:clamp(40px,6vw,84px);width:min(1280px,calc(100% - 48px));margin-inline:auto;}
+.pw-site .pw-compost-flow > .pw-mini-pill-grid{width:100%;margin-inline:0;}
+.pw-site .pw-compost-flow .pw-mini-pill-grid,.pw-site .pw-compost-materials .pw-material-grid{margin-block:24px;}
+.pw-site .pw-compost-flow .pw-text-link{display:inline-flex;margin-top:12px;}
+.pw-site .pw-project-gateway__photo{position:relative;min-height:180px;aspect-ratio:4/3;overflow:hidden;background:#dbe3d5;border-radius:inherit;}
+.pw-site .pw-project-gateway__photo img,.pw-site .pw-editorial-band__documentary img{object-fit:cover;object-position:center;}
+.pw-site .pw-project-photo-note{font-size:.875rem;opacity:.85;margin-top:-12px;}
+.pw-site .pw-editorial-band__documentary{position:relative;min-height:340px;height:100%;margin:0;overflow:hidden;background:#dbe3d5;}
+.pw-site .pw-editorial-band__documentary figcaption,.pw-site .pw-project-hero-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:10px 16px;background:#1f382fdf;color:#fff;font-size:.79rem;line-height:1.4;}
+@media(max-width:640px){.pw-site .pw-compost-hero h1{font-size:clamp(2.15rem,9vw,3.3rem)}.pw-site .pw-editorial-band__documentary{min-height:280px}.pw-site .pw-project-gateway__photo{min-height:170px}.pw-site .pw-compost-flow{scroll-margin-top:85px;width:calc(100% - 24px)}}
+.pw-site .pw-network-documentary{height:clamp(280px,48vw,560px);margin-block:30px;border-radius:20px;}
+
+/* PORTAL-06 reconciling upstream 07abed9 and R7: preserve scroll containment and prevent overlap. */
+.ps2-header .ps2-mobile-menu > nav {overscroll-behavior:contain;}
+.ps2-site:has(.ps2-mobile-menu[open]) > .ps2-back-to-top,
+.pw-site:has(.ps2-mobile-menu[open]) > .ps2-back-to-top {visibility:hidden;}
+.pw-site > .ps2-back-to-top {text-decoration:none;}
+.pw-site > .ps2-back-to-top:focus-visible {outline:3px solid var(--ps2-moss);outline-offset:4px;}
+@media (prefers-reduced-motion: reduce) {.ps2-back-to-top {transition:none;}}

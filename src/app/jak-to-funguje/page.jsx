@@ -16,7 +16,7 @@ const STEPS = Object.freeze([
   { title:"Vyzkoušej", icon:FlaskConical, description:"Zapoj se do aktivit, workshopů a výzev. Udělej krok bez povinnosti všechno dokumentovat.", href:"/labs", link:"Objevit laboratoře", atlas:1 },
   { title:"Zapoj se", icon:UsersRound, description:"Najdi své lidi a přidej se do komunity. Spolupráce je možnost, ne povinnost.", href:"/komunita", link:"Poznat komunitu", atlas:2 },
   { title:"Vytvoř", icon:Cog, description:"Přetav své nápady do skutečných projektů a nauč se něco vlastní zkušeností.", href:"/projekty", link:"Prohlédnout projekty", atlas:3 },
-  { title:"Sdílej", icon:Share2, description:"Inspiruj ostatní a ukaž, co vzniklo, pokud sám chceš. Sdílení není povinné.", href:"/blog", link:"Objevovat příběhy", atlas:4 },
+  { title:"Sdílej", icon:Share2, description:"Inspiruj ostatní a ukaž, co vzniklo, pokud sám chceš. Sdílení není povinné.", href:"/komunita", link:"Poznat komunitu", atlas:4 },
 ]);
 
 const METHOD = Object.freeze([
@@ -71,7 +71,7 @@ export default function HowItWorksPage() {
           <p>PANSOFIE propojuje poznání, praxi, tvoření a komunitu. Učíme se celým životem, ve skutečném světě, s reálnými lidmi, na skutečných výzvách. Každý může přispět svým jedinečným způsobem, ve svém tempu a tam, kde právě je.</p>
           <div className="ps2-how__actions">
             <a className="ps2-how__button ps2-how__button--green" href="#pet-kroku">Objev možnosti <ArrowDown size={17} aria-hidden="true"/></a>
-            <Link className="ps2-how__button ps2-how__button--light" href="/blog"><Play size={16} aria-hidden="true"/> Podívej se na příběhy</Link>
+            <Link className="ps2-how__button ps2-how__button--light" href="/projekty"><Play size={16} aria-hidden="true"/> Prozkoumej projekty</Link>
           </div>
           <p className="ps2-how__script-hero">Skutečné vzdělávání začíná, když to, co se učíme, začneme žít. ♡</p>
         </div>
