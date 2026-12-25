@@ -1,48 +1,58 @@
+"use client";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { PUBLIC_NAV_V2 } from "../../domain/pansofie-public-v2";
+import { pathMatches } from "../../domain/public-route-state.js";
 import { BrandLockupV2 } from "./BrandLockupV2";
 import { UiIconV2 } from "./UiIconV2";
 
 function routeIsActive(currentPath, group) {
-  if (!currentPath) return false;
-  return currentPath === group.href || group.items.some((item) => currentPath === item.href || currentPath.startsWith(item.href + "/"));
+  return pathMatches(currentPath, group.href) || group.items.some(({href}) => pathMatches(currentPath, href));
 }
-
 export function PublicHeaderV2({ currentPath = "/" }) {
-  return <header className="ps2-header">
+  const ref = useRef(null);
+  useEffect(() => {
+    const header = ref.current;
+    const closeOutside = event => {
+      if (!header.contains(event.target)) header.querySelectorAll("details[open]").forEach(node => {node.open = false;});
+    };
+    document.addEventListener("pointerdown",closeOutside);
+    return () => document.removeEventListener("pointerdown",closeOutside);
+  }, []);
+  const closeOnLink = event => {
+    if (!event.target.closest("a")) return;
+    ref.current.querySelectorAll("details[open]").forEach(node => {node.open = false;});
+  };
+  const dismiss = event => {
+    if (event.key !== "Escape") return;
+    const open = event.target.closest("details[open]");
+    if (open) {event.preventDefault();open.open=false;open.querySelector("summary").focus();}
+  };
+  const current = href => pathMatches(currentPath, href) ? "page" : undefined;
+  return <header className="ps2-header" ref={ref} onClick={closeOnLink} onKeyDown={dismiss}>
     <div className="ps2-header__inner">
-      <BrandLockupV2/>
+      <BrandLockupV2 currentPath={currentPath}/>
       <nav className="ps2-nav" aria-label="Hlavní navigace">
-        {PUBLIC_NAV_V2.map((group) => <div className={"ps2-nav__group" + (routeIsActive(currentPath, group) ? " is-active" : "")} key={group.label}>
-          <Link className="ps2-nav__top" href={group.href}>{group.label}</Link>
+        {PUBLIC_NAV_V2.map(group => <details className={"ps2-nav__group" + (routeIsActive(currentPath,group) ? " is-active" : "")} key={group.label} name="pansofie-public-menu">
+          <summary className="ps2-nav__top">{group.label}<span aria-hidden="true">⌄</span></summary>
           <div className="ps2-nav__panel">
-            <span>{group.label}</span>
-            {group.items.map((item) => <Link key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</Link>)}
+            {group.items.map(({href,label}) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}
           </div>
-        </div>)}
+        </details>)}
       </nav>
       <nav className="ps2-header__actions" aria-label="Produkty a účet">
-        <Link className="ps2-go-link" href="/pansofie-go">
-          <UiIconV2 id="go"/>
-          <span>Pansofie GO</span>
-        </Link>
-        <Link className="ps2-login-link" href="/login">
-          <UiIconV2 id="account" size={17}/>
-          <span>Přihlásit se</span>
-        </Link>
+        <Link className="ps2-go-link" href="/pansofie-go" aria-current={current("/pansofie-go")}><UiIconV2 id="go"/><span>Pansofie GO<small>Geolokační hra</small></span></Link>
+        <Link className="ps2-login-link" href="/login"><UiIconV2 id="account" size={17}/><span>Přihlásit se</span></Link>
       </nav>
       <details className="ps2-mobile-menu">
-        <summary>
-          <span>Menu</span>
-          <span className="ps2-mobile-menu__open"><UiIconV2 id="menu" size={22}/></span>
-          <span className="ps2-mobile-menu__close"><UiIconV2 id="close" size={22}/></span>
-        </summary>
+        <summary><span>Menu</span><span className="ps2-mobile-menu__open"><UiIconV2 id="menu" size={22}/></span><span className="ps2-mobile-menu__close"><UiIconV2 id="close" size={22}/></span></summary>
         <nav aria-label="Mobilní navigace">
-          {PUBLIC_NAV_V2.map((group) => <div className="ps2-mobile-menu__group" key={group.label}>
-            <Link href={group.href}><strong>{group.label}</strong></Link>
-            {group.items.map((item) => <Link key={item.href} href={item.href} aria-current={currentPath === item.href ? "page" : undefined}>{item.label}</Link>)}
-          </div>)}
-          <Link className="ps2-mobile-menu__product" href="/pansofie-go">Pansofie GO</Link>
+          <Link className="ps2-mobile-menu__product" href="/" aria-current={current("/")}>Domů</Link>
+          {PUBLIC_NAV_V2.map(group => <details className={"ps2-mobile-menu__group" + (routeIsActive(currentPath,group) ? " is-active" : "")} key={group.label} name="pansofie-public-mobile-group">
+            <summary>{group.label}<span aria-hidden="true">⌄</span></summary>
+            <div className="ps2-mobile-menu__links">{group.items.map(({href,label}) => <Link key={href} href={href} aria-current={current(href)}>{label}</Link>)}</div>
+          </details>)}
+          <Link className="ps2-mobile-menu__product" href="/pansofie-go" aria-current={current("/pansofie-go")}>Pansofie GO · Geolokační hra</Link>
           <Link className="ps2-mobile-menu__product" href="/login">Přihlásit se</Link>
         </nav>
       </details>

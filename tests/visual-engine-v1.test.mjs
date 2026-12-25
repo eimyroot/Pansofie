@@ -17,27 +17,29 @@ test("Pansofie Visual Engine v1 is a shared identity system, not a page-local de
   assert.match(css, /pve-lines/);
 });
 
-test("unmigrated core public surfaces keep Visual Engine while W2 homepage uses the clean-slate atlas", () => {
+test("unmigrated public surfaces keep Visual Engine while homepage uses the W2.6 editorial hero", () => {
   const surfaces = {
-    "src/components/public-v2/HomePageV2.jsx": /HomeAtlasGraphicV2/,
-    "src/app/7-cest/page.jsx": /PansofieVisualEngine mode="paths"/,
-    "src/app/16-oblasti/page.jsx": /PansofieVisualEngine mode="domains"/,
+    "src/components/public-v2/HomePageV2.jsx": /ps2-mockup-hero__photo/,
+    "src/app/7-cest/page.jsx": /ps2-paths__cards/,
+    "src/app/16-oblasti/page.jsx": /ps2-domains__grid/,
     "src/app/projekty/page.jsx": /PansofieVisualEngine mode="projects"/,
     "src/app/komunita/page.jsx": /PansofieVisualEngine mode="community"/,
   };
-  for (const [file, pattern] of Object.entries(surfaces)) assert.match(read(file), pattern, `${file} must use Visual Engine`);
+  for (const [file, pattern] of Object.entries(surfaces)) assert.match(read(file), pattern, `${file} is missing the required visual surface`);
 });
 
 test("secondary adult public surfaces use the shared relation-field language", () => {
   const files = [
-    "src/app/o-nas/page.jsx", "src/app/blog/page.jsx", "src/app/digitalni-kompost/page.jsx",
+    "src/app/blog/page.jsx", "src/app/digitalni-kompost/page.jsx",
     "src/app/labs/page.jsx", "src/app/sit/page.jsx", "src/app/pro-skoly/page.jsx",
     "src/app/pro-organizace/page.jsx", "src/app/partneri/page.jsx", "src/app/dobrovolnictvi/page.jsx",
-    "src/app/partnerstvi/page.jsx", "src/app/kontakt/page.jsx", "src/app/jak-to-funguje/page.jsx",
+    "src/app/partnerstvi/page.jsx", "src/app/kontakt/page.jsx",
     "src/app/pro-koho/page.jsx", "src/app/knihovna/page.jsx", "src/app/vize/page.jsx",
     "src/app/impact/page.jsx", "src/app/instituce/page.jsx", "src/app/osobni-rust/page.jsx",
   ];
   for (const file of files) assert.match(read(file), /PansofieVisualEngine mode="flow"/, `${file} must use relation field`);
+  assert.match(read("src/app/jak-to-funguje/page.jsx"), /ps2-how__method-grid/);
+  assert.match(read("src/app/o-nas/page.jsx"), /ps2-about__timeline/); // W2.9 uses an editorial timeline instead of the old relation field
   assert.match(read("src/components/public/ProjectVisualStoryPage.jsx"), /PansofieVisualEngine mode="flow"/);
   assert.match(read("src/components/public/ProgramStoryPage.jsx"), /PansofieVisualEngine mode="flow"/);
 });

@@ -51,10 +51,11 @@ test("M6 promotes the public homepage and key discovery routes to App Router", (
 
 test("new public shell uses Next navigation rather than the legacy React Router", () => {
   const shell = readFileSync("src/components/public/PublicShell.jsx", "utf8");
-  assert.match(shell, /from "next\/link"/);
+  assert.match(shell, /PublicHeaderV2/);
+  assert.match(readFileSync("src/components/public-v2/PublicHeaderV2.jsx","utf8"), /from "next\/link"/);
   assert.doesNotMatch(shell, /react-router-dom|BrowserRouter/);
-  assert.match(shell, /Pansofie Young/);
-  assert.match(shell, /Pansofie GO/);
+  assert.match(readFileSync("src/components/public-v2/PublicFooterV2.jsx","utf8"), /Pansofie Young/);
+  assert.match(readFileSync("src/components/public-v2/PublicHeaderV2.jsx","utf8"), /Pansofie GO/);
 });
 test("public homepage renders canonical 16 areas, seven paths and six-phase method", () => {
   assert.equal(DOMAIN_DETAILS.length, 16);
@@ -68,7 +69,8 @@ test("public homepage renders canonical 16 areas, seven paths and six-phase meth
 
 test("public homepage uses the adult Pansofie asset namespace and avoids fake scale metrics", () => {
   const home = readFileSync("src/components/public-v2/HomePageV2.jsx", "utf8");
-  assert.match(home, /HomeAtlasGraphicV2/);
+  assert.match(home, /hero-main\.webp/);
+  assert.match(home, /ps2-mockup-path-grid/);
   assert.doesNotMatch(home, /PansofieArtPanel|PansofieDocumentary|hero-community-left-safe-16x9/);
   assert.doesNotMatch(home, /1000\+|tisíc projektů|žebříčk/i);
   assert.match(home, /Modelový projekt/);
@@ -230,8 +232,10 @@ test("W2 homepage connects paths, domains, action, generations, community and im
   const home = readFileSync("src/components/public-v2/HomePageV2.jsx", "utf8");
   assert.match(home, /Rozumět světu/);
   assert.match(home, /Příležitost, ne povinnost/);
-  assert.match(home, /Učíme se jeden od druhého/);
-  assert.match(home, /Komunita, ne feed/);
+  assert.match(home, /Family Team/);
+  assert.match(home, /Knowledge Exchange/);
+  assert.match(home, /id="rodina"/);
+  assert.match(home, /id="komunita"/);
   assert.match(home, /Dopad není jedno číslo/);
   assert.match(home, /Od poznání k činu/);
   assert.doesNotMatch(home, /ověřený partner|naměřený dopad|1000\+|40 000\+/i);
@@ -252,11 +256,16 @@ test("M6.8 carries the mature editorial world across projects, schools, organiza
 
 
 test("M6.9 completes the adult editorial system across orientation and trust pages", () => {
-  const files = ["o-nas", "vize", "jak-to-funguje", "pro-koho", "knihovna", "impact", "kontakt"];
+  const files = ["vize", "pro-koho", "knihovna", "impact", "kontakt"];
   for (const file of files) {
     const source = readFileSync(`src/app/${file}/page.jsx`, "utf8");
     assert.match(source, /EditorialFeatureBand|editorialFeature=/, `${file} should include the editorial feature layer`);
   }
+
+  assert.match(readFileSync("src/app/jak-to-funguje/page.jsx", "utf8"), /ps2-how__ecosystem/); // W2.14 approved editorial layout
+
+  // W2.9 replaces the earlier editorial band with the approved photo-and-timeline About layout.
+  assert.match(readFileSync("src/app/o-nas/page.jsx", "utf8"), /ps2-about__story/);
 
   const how = readFileSync("src/app/jak-to-funguje/page.jsx", "utf8");
   assert.match(how, /Pansofie Young je samostatná zkušenost/i);
@@ -280,16 +289,16 @@ test("M6.10 turns the canonical 16 areas and 7 paths into the same adult editori
   const domains = readFileSync("src/app/16-oblasti/page.jsx", "utf8");
   const paths = readFileSync("src/app/7-cest/page.jsx", "utf8");
 
-  assert.match(domains, /EditorialFeatureBand/);
-  assert.match(domains, /MAPA SOUVISLOSTÍ/);
+  assert.match(domains, /ps2-domains__overview/);
+  assert.match(domains, /VŠE JE PROPOJENÉ/);
   assert.match(domains, /DOMAIN_DETAILS\.map/);
-  assert.match(domains, /LEARNING_DOMAINS\[index\]\.id/);
+  assert.match(domains, /LEARNING_DOMAINS\[index\]/);
 
-  assert.match(paths, /EditorialFeatureBand/);
-  assert.match(paths, /RŮST BEZ ŽEBŘÍČKU/);
-  assert.match(paths, /PATHS\.map/);
-  assert.match(paths, /DEVELOPMENT_PATHS\[index\]\.id/);
-  assert.match(paths, /nemají pořadí, vítěze ani ideální profil/i);
+  assert.match(paths, /ps2-paths__overview/);
+  assert.match(paths, /VŠE JE PROPOJENÉ/);
+  assert.match(paths, /PATHS\[index\]/);
+  assert.match(paths, /DEVELOPMENT_PATHS\[index\]/);
+  assert.match(paths, /Žádná není vyšší ani lepší/i);
 
   assert.doesNotMatch(`${domains}\n${paths}`, /1000\+|ověřený dopad|garantovaný dopad|osobnostní skóre/i);
 });
@@ -343,7 +352,7 @@ test("M6.12 builds a clear public bridge from Pansofie into GO without merging G
   assert.match(home, /GoBridgeV2/);
   assert.match(home, /Od poznání k činu/);
   assert.match(home, /href="\/pansofie-go"/);
-  assert.match(how, /Když chce člověk pokračovat do praxe, přichází PansofieGO/);
+  assert.match(how, /PansofieGO je aplikace pro celý ekosystém/);
   assert.match(how, /href="\/pansofie-go"/);
 });
 
@@ -355,14 +364,16 @@ test("M6.13 closes MAIN public navigation, accessibility semantics and crawler b
   const go = readFileSync("src/app/pansofie-go/page.jsx", "utf8");
   const robots = readFileSync("src/app/robots.js", "utf8");
 
+  const footerModel=readFileSync("src/domain/pansofie-public-v2.js","utf8");
+  const footer=readFileSync("src/components/public-v2/PublicFooterV2.jsx","utf8");
   for (const group of ["Poznat Pansofii", "Praxe a projekty", "Lidé a organizace", "Důvěra a informace"]) {
-    assert.match(shell, new RegExp(group));
+    assert.match(footerModel, new RegExp(group));
   }
   for (const href of ["/green-hope", "/urban-family-farm", "/family-team", "/digitalni-kompost", "/mapa-kolobehu", "/instituce", "/osobni-rust", "/kontakt"]) {
-    assert.match(shell, new RegExp(`\\["${href.replaceAll("/", "\\/")}"`));
+    assert.ok(footerModel.includes('["'+href+'"'));
   }
-  assert.match(shell, /aria-current=\{current === href \? "page" : undefined\}/);
-  assert.match(shell, /aria-label="Mapa veřejné Pansofie"/);
+  assert.match(footer, /aria-current=\{pathMatches\(currentPath, href\) \? "page" : undefined\}/);
+  assert.match(footer, /aria-label="Mapa veřejné Pansofie"/);
   assert.match(story, /current=\{current \|\| active\}/);
 
   assert.match(readFileSync("src/app/green-hope/page.jsx", "utf8"), /active="\/projekty" current="\/green-hope"/);
@@ -380,38 +391,32 @@ test("M6.13 closes MAIN public navigation, accessibility semantics and crawler b
 
 
 test("M6.14 makes public navigation match the approved public menu and separates GO as a geolocation game", () => {
-  const shell = readFileSync("src/components/public/PublicShell.jsx", "utf8");
-  const css = readFileSync("src/app/public-pansofie.css", "utf8");
-  const navModel = shell.slice(shell.indexOf("const PUBLIC_NAV_GROUPS"), shell.indexOf("const FOOTER_GROUPS"));
-  const headerActions = shell.slice(shell.indexOf('<nav className="pw-actions"'), shell.indexOf('<details className="pw-menu">'));
+  const header = readFileSync("src/components/public-v2/PublicHeaderV2.jsx","utf8");
+  const model = readFileSync("src/domain/pansofie-public-v2.js","utf8").split("export const PUBLIC_NAV_V2")[1].split("export const GREEN_HOPE")[0];
+  const css = readFileSync("src/app/pansofie-v2.css","utf8");
+  for (const label of ["Objevuj","Projekty","Komunita","Pro koho","Zapoj se","O Pansofii","7 cest","16 oblastí","Přehled projektů","Green Hope","Urban Family Farm","Digitální kompost","Labs","Síť","Pro školy","Pro organizace","Partneři","Dobrovolnictví","Partnerství","Kontakt"]) assert.ok(model.includes(label),label);
+  assert.match(header,/Domů/);
+  assert.doesNotMatch(model,/Články|\/blog|pansofie-go|young/i);
+  assert.match(header,/Pansofie GO/);
+  assert.match(header,/Geolokační hra/);
+  assert.match(header,/Přihlásit se/);
+  assert.match(header,/<details/);
+  assert.match(header,/Escape/);
+  assert.match(css,/\.ps2-nav__group\[open\]/);
+  assert.match(css,/max-height:calc\(100dvh - 72px\)/);
 
-  for (const label of ["Domů", "Objevuj", "Projekty", "Komunita", "Zapoj se"]) assert.match(navModel, new RegExp(label));
-  for (const label of ["O Pansofii", "7 cest", "16 oblastí", "Články", "Přehled projektů", "Green Hope", "Urban Family Farm", "Digitální kompost", "Labs", "Komunita", "Síť", "Pro školy", "Pro organizace", "Partneři", "Dobrovolnictví", "Partnerství", "Kontakt"]) assert.match(navModel, new RegExp(label));
-  assert.doesNotMatch(navModel, /pansofie-go|young/i);
-  assert.doesNotMatch(headerActions, /href="\/young"/);
-  assert.match(shell, /pw-go-launch/);
-  assert.match(shell, /Pansofie GO/);
-  assert.match(shell, /Geolokační hra/);
-  assert.match(shell, /Přihlásit se/);
-  assert.match(shell, /pw-menu__group-title/);
-  assert.match(css, /\.pw-nav-group:focus-within \.pw-nav-panel/);
-  assert.match(css, /max-height: calc\(100vh - 88px\)/);
 });
 
 test("M6.15 gives every approved public navigation destination a real page and stable active context", () => {
-  const shell = readFileSync("src/components/public/PublicShell.jsx", "utf8");
-  const navModel = shell.slice(shell.indexOf("const PUBLIC_NAV_GROUPS"), shell.indexOf("const FOOTER_GROUPS"));
-
-  for (const [label, href] of [["Objevuj", "/o-nas"], ["Projekty", "/projekty"], ["Komunita", "/komunita"], ["Zapoj se", "/dobrovolnictvi"]]) {
-    assert.match(navModel, new RegExp(`label: "${label}", href: "${href.replaceAll("/", "\\/")}"`));
+  const navModel = readFileSync("src/domain/pansofie-public-v2.js","utf8").split("export const PUBLIC_NAV_V2")[1].split("export const GREEN_HOPE")[0];
+  for (const [label, href] of [["Objevuj","/o-nas"],["Projekty","/projekty"],["Komunita","/komunita"],["Pro koho","/pro-koho"],["Zapoj se","/dobrovolnictvi"]]) {
+    assert.ok(navModel.includes('label: "'+label+'"'));
+    assert.ok(navModel.includes('href: "'+href+'"'));
   }
-  assert.match(navModel, /label: "Projekty"[^\n]*\/labs/);
-  assert.match(navModel, /label: "Komunita"[^\n]*\/partneri/);
-  assert.match(navModel, /label: "Zapoj se"[^\n]*\/dobrovolnictvi[^\n]*\/partnerstvi[^\n]*\/kontakt/);
-
+  for(const href of ["/labs","/partneri","/dobrovolnictvi","/partnerstvi","/kontakt"]) assert.ok(navModel.includes(href));
   for (const route of ["o-nas", "7-cest", "16-oblasti", "blog", "projekty", "green-hope", "urban-family-farm", "digitalni-kompost", "labs", "komunita", "sit", "pro-skoly", "pro-organizace", "partneri", "dobrovolnictvi", "partnerstvi", "kontakt"]) {
     const source = readFileSync(`src/app/${route}/page.jsx`, "utf8");
-    assert.match(source, new RegExp(`(?:active|current)="\\/${route}"`), `${route} should expose its public navigation context`);
+    assert.match(source, new RegExp(`(?:active|current|currentPath)="\\/${route}"`), `${route} should expose its public navigation context`);
   }
 });
 
@@ -429,8 +434,14 @@ test("M6.16 presents Pansofie GO primarily as a location-based game without publ
 test("W2 homepage uses the responsive public-v2 visual system while unmigrated routes keep V1", () => {
   const home = readFileSync("src/components/public-v2/HomePageV2.jsx", "utf8");
   const css = readFileSync("src/app/pansofie-v2.css", "utf8");
-  assert.match(home, /HomeAtlasGraphicV2/);
-  assert.match(home, /ps2-home-paths__grid/);
+  // W2.6–W2.7 replaces the legacy atlas with photo-backed editorial sections.
+  assert.match(home, /ps2-mockup-hero__photo/);
+  assert.match(home, /ps2-mockup-path-grid/);
+  assert.match(home, /ps2-mockup-domains/);
+  assert.match(home, /ps2-w27-programs/);
+  assert.match(home, /MethodSequenceV2 compact icons/);
+  assert.match(home, /Na aplikaci pracujeme/);
+  assert.doesNotMatch(home, /<IntergenerationalSection\/>|<CommunitySection\/>/);
   assert.match(css, /\.ps2-home-hero/);
   assert.match(css, /\.ps2-home-programs__grid/);
   assert.match(css, /\.ps2-home-audience__grid/);
@@ -453,10 +464,13 @@ test("M6.18 gives every Objevuj destination its own responsive visual entry syst
   const paths = readFileSync("src/app/7-cest/page.jsx", "utf8");
   const domains = readFileSync("src/app/16-oblasti/page.jsx", "utf8");
   const blog = readFileSync("src/app/blog/page.jsx", "utf8");
-  for (const source of [about, paths, domains, blog]) assert.match(source, /pw-visual-hero/);
-  assert.match(about, /pw-discover-gateway/);
-  assert.match(paths, /pw-discover-icon-grid--paths/);
-  assert.match(domains, /pw-discover-icon-grid--domains/);
+  assert.match(about, /ps2-about__hero/);
+  assert.match(paths, /ps2-paths__hero/);
+  assert.match(domains, /ps2-domains__hero/);
+  assert.match(blog, /pw-visual-hero/);
+  assert.match(about, /ps2-about__mission/);
+  assert.match(paths, /ps2-paths__cards/);
+  assert.match(domains, /ps2-domains__grid/);
   assert.match(blog, /pw-resource-grid pw-resource-grid--visual/);
   assert.doesNotMatch(about + paths + domains + blog, /1000\+|garantovan|ověřený partner/i);
 });

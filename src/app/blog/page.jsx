@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PublicShell } from "../../components/public/PublicShell";
 import { PansofieVisualEngine } from "../../components/public/PansofieVisualEngine";
 import { EditorialFeatureBand } from "../../components/public/EditorialFeatureBand";
@@ -7,6 +8,7 @@ import { PansofieArtPanel } from "../../components/public/PansofieArtPanel";
 export const metadata = {
   title: "Blog a zdroje",
   description: "Články, rozhovory a praktické zdroje Pansofie pro život v souvislostech.",
+  robots: { index: false, follow: false },
 };
 
 const TOPICS = [
@@ -16,6 +18,9 @@ const TOPICS = [
 ];
 
 export default function BlogPage() {
+  // Temporary public pause: content is intentionally preserved for reactivation.
+  const blogTemporarilyHidden = true;
+  if (blogTemporarilyHidden) notFound();
   return <PublicShell active="/blog">
     <section className="pw-visual-hero pw-visual-hero--engine pw-visual-hero--discover-articles">
       <div className="pw-visual-hero__copy"><p className="pw-eyebrow">ČLÁNKY A ZDROJE</p><h1>Myšlenky, které pokračují v životě.</h1><p>Veřejná knihovna Pansofie má postupně spojovat články, rozhovory, metodiky a praktické materiály. Dokud konkrétní zdroj není publikovaný, nevydáváme tematický návrh za hotový článek.</p><div className="pw-visual-hero__actions"><Link className="pw-button pw-button--dark" href="/knihovna">Otevřít knihovnu</Link><Link className="pw-button pw-button--light" href="/16-oblasti">Procházet témata</Link></div></div>

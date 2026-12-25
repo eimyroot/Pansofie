@@ -12,6 +12,7 @@ export function ProgramStoryPage({
   lead,
   image,
   imageAlt,
+  documentaryImage,
   introTitle,
   intro,
   principles = [],
@@ -22,14 +23,14 @@ export function ProgramStoryPage({
   editorialFeature,
 }) {
   return <PublicShell active={active} current={current || active}>
-    <section className="pw-visual-hero pw-visual-hero--engine pw-visual-hero--program-story">
+    <section className={"pw-visual-hero pw-visual-hero--program-story "+(documentaryImage?"pw-visual-hero--documentary":"pw-visual-hero--engine")}>
       <div className="pw-visual-hero__copy">
         <p className="pw-eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         <p>{lead}</p>
         {cta && <div className="pw-story-hero__cta"><Link className="pw-button pw-button--dark" href={cta.href}>{cta.label}</Link></div>}
       </div>
-      <div className="pw-visual-hero__engine"><PansofieVisualEngine mode="flow" kicker={eyebrow} title="Společná zkušenost" detail="role · vztahy · skutečný život" flow={(sequence.length ? sequence : principles.map(([label])=>label)).slice(0,6)}/></div>
+      {documentaryImage?<figure className="pw-project-hero-photo"><Image src={documentaryImage} alt={imageAlt || "Ilustrační AI vizuál"} fill priority sizes="(max-width:980px) 100vw, 58vw"/><figcaption>Ilustrační AI vizuál · nejedná se o skutečnou akci</figcaption></figure>:<div className="pw-visual-hero__engine"><PansofieVisualEngine mode="flow" kicker={eyebrow} title="Společná zkušenost" detail="role · vztahy · skutečný život" flow={(sequence.length ? sequence : principles.map(([label])=>label)).slice(0,6)}/></div>}
     </section>
     <section className="pw-story-intro">
       <div><p className="pw-eyebrow">PROČ TO EXISTUJE</p><h2>{introTitle}</h2></div>

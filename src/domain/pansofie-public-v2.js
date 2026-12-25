@@ -81,14 +81,14 @@ export const PUBLIC_NAV_V2 = Object.freeze([
       Object.freeze({ href: "/7-cest", label: "7 cest" }),
       Object.freeze({ href: "/16-oblasti", label: "16 oblastí" }),
       Object.freeze({ href: "/jak-to-funguje", label: "Jak to funguje" }),
-      Object.freeze({ href: "/blog", label: "Články" }),
+      Object.freeze({ href: "/knihovna", label: "Knihovna" }),
     ]),
   }),
   Object.freeze({
     label: "Projekty",
     href: "/projekty",
     items: Object.freeze([
-      Object.freeze({ href: "/projekty", label: "Přehled" }),
+      Object.freeze({ href: "/projekty", label: "Přehled projektů" }),
       Object.freeze({ href: "/green-hope", label: "Green Hope" }),
       Object.freeze({ href: "/urban-family-farm", label: "Urban Family Farm" }),
       Object.freeze({ href: "/digitalni-kompost", label: "Digitální kompost" }),
@@ -102,16 +102,17 @@ export const PUBLIC_NAV_V2 = Object.freeze([
       Object.freeze({ href: "/komunita", label: "Komunita" }),
       Object.freeze({ href: "/sit", label: "Síť" }),
       Object.freeze({ href: "/impact", label: "Dopad" }),
+      Object.freeze({ href: "/partneri", label: "Partneři" }),
     ]),
   }),
   Object.freeze({
     label: "Pro koho",
     href: "/pro-koho",
     items: Object.freeze([
-      Object.freeze({ href: "/pro-koho", label: "Přehled" }),
+      Object.freeze({ href: "/pro-koho", label: "Pro koho" }),
       Object.freeze({ href: "/family-team", label: "Rodiny" }),
-      Object.freeze({ href: "/pro-skoly", label: "Školy" }),
-      Object.freeze({ href: "/pro-organizace", label: "Organizace" }),
+      Object.freeze({ href: "/pro-skoly", label: "Pro školy" }),
+      Object.freeze({ href: "/pro-organizace", label: "Pro organizace" }),
     ]),
   }),
   Object.freeze({
@@ -150,3 +151,11 @@ export function publicDomainHrefV2(id) {
   if (!slug) throw new Error("Unknown learning domain id: " + id);
   return "/16-oblasti/" + slug;
 }
+
+// One public sitemap shared by both editorial shells and W2.15 illustrated footer.
+export const PUBLIC_FOOTER_V2 = Object.freeze([
+  ["Poznat Pansofii", [["/o-nas","O Pansofii"],["/jak-to-funguje","Jak to funguje"],["/16-oblasti","16 oblastí"],["/7-cest","7 cest"],["/vize","Vize"],["/knihovna","Knihovna"]]],
+  ["Praxe a projekty", [["/projekty","Projekty"],["/green-hope","Green Hope"],["/urban-family-farm","Urban Family Farm"],["/family-team","Family Team"],["/digitalni-kompost","Digitální kompost"],["/labs","Labs"],["/mapa-kolobehu","Mapa koloběhu"],["/mapa","Mapa"]]],
+  ["Lidé a organizace", [["/pro-koho","Pro koho"],["/pro-skoly","Pro školy"],["/pro-organizace","Pro organizace"],["/instituce","Instituce"],["/sit","Síť a komunita"],["/komunita","Komunita"],["/osobni-rust","Knowledge Exchange"],["/partneri","Partneři"],["/dobrovolnictvi","Dobrovolnictví"],["/partnerstvi","Partnerství"]]],
+  ["Důvěra a informace", [["/impact","Dopad"],["/soukromi","Soukromí"],["/podminky","Podmínky"],["/cookies","Cookies"],["/pravidla-komunity","Pravidla komunity"],["/pristupnost","Přístupnost"],["/bezpecnost","Bezpečnost"],["/kontakt","Kontakt"]]],
+].map(([label,links])=>Object.freeze([label,Object.freeze(links.map(Object.freeze))])));
