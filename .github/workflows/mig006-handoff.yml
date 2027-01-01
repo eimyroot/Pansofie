@@ -1,0 +1,20 @@
+name: MIG-006 handoff
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify context and record revision
+        run: |
+          set -eu
+          for f in AGENTS.md README.md .devcontainer/devcontainer.json docs/{ARCHITECTURE,CURRENT_STATE,ROADMAP,DECISIONS,BLOCKERS,HANDOFF}.md; do
+            test -s "$f"
+          done
+          echo "Context present at $GITHUB_SHA. Product tests remain separate." >> "$GITHUB_STEP_SUMMARY"
