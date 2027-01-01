@@ -15,7 +15,7 @@ jobs:
       - name: Start configured environment
         run: |
           npm install --prefix "$RUNNER_TEMP/cli" --ignore-scripts @devcontainers/cli@0.93.0
-          "$RUNNER_TEMP/cli/node_modules/.bin/devcontainer" up --workspace-folder .
+          "$RUNNER_TEMP/cli/node_modules/.bin/devcontainer" up --workspace-folder . | tee "$RUNNER_TEMP/up.json"
       - name: Check identity, mounted project and runtime
         run: |
           "$RUNNER_TEMP/cli/node_modules/.bin/devcontainer" exec --workspace-folder . sh -ec '
@@ -26,4 +26,5 @@ jobs:
             test -w .
             node --version | grep "^v22[.]"
           '
-          docker image inspect mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm --format "{{json .RepoDigests}}"
+          cid=$(jq -er '.containerId' "$RUNNER_TEMP/up.json")
+          docker inspect --type container --format '{{.Image}}' "$cid" | grep '^sha256:'
