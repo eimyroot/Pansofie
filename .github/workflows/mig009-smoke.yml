@@ -1,0 +1,29 @@
+name: Dev container smoke test
+on:
+  push:
+    branches: [candidate/mig-009]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Start configured environment
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --ignore-scripts @devcontainers/cli@0.93.0
+          "$RUNNER_TEMP/cli/node_modules/.bin/devcontainer" up --workspace-folder .
+      - name: Check identity, mounted project and runtime
+        run: |
+          "$RUNNER_TEMP/cli/node_modules/.bin/devcontainer" exec --workspace-folder . sh -ec '
+            id -un
+            test "$(id -un)" = "node"
+            test -s docs/HANDOFF.md
+            test -s AGENTS.md
+            test -w .
+            node --version | grep "^v22[.]"
+          '
+          docker image inspect mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm --format "{{json .RepoDigests}}"
