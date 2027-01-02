@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "coding-tools": {
+      "type": "stdio",
+      "command": "/home/vscode/.venvs/coding-tools/bin/python",
+      "args": [
+        "-I",
+        "${workspaceFolder}/.devcontainer/readonly_mcp.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+name: Cloud IDE read-only MCP
+on:
+  push:
+    branches: [cloud-ide]
+    paths: ['.devcontainer/**', '.vscode/mcp.json', '.github/workflows/cloud-ide-check.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash .devcontainer/setup.sh

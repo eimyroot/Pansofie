@@ -1,0 +1,11 @@
+{
+  "id": "sshd-hardening",
+  "version": "1.0.0",
+  "name": "AION pre-start SSH authentication gate",
+  "description": "Hardens official SSH feature at build time and verifies policy before its entrypoint can start SSH.",
+  "dependsOn": {
+    "ghcr.io/devcontainers/features/sshd@sha256:f5251b8e4325f68f7280973c6cd65daff414449c66f240621502d4e8e74eb7ee": {
+      "gatewayPorts": "no"
+    }
+  }
+}

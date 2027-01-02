@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AION: Verify cloud IDE",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        ".devcontainer/verify.sh"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

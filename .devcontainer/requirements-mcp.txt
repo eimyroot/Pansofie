@@ -1,0 +1,2 @@
+coding-tools-mcp==0.5.0 --hash=sha256:2d728ba41e49cad71a20228e228bb36492617d0caea5b6ae73d8e7c5186a1edc
+PyJWT==2.15.1 --hash=sha256:42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193
