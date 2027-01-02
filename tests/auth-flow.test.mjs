@@ -26,3 +26,12 @@ test("signup distinguishes an immediate session from email-confirmation flow", (
   assert.match(actions, /pendingParams\.set\("next", next\)/);
   assert.match(page, /params\?\.message/);
 });
+
+test("the proxy lives beside src/app and missing Supabase configuration fails closed", () => {
+  assert.equal(fs.existsSync("proxy.js"), false);
+  assert.match(fs.readFileSync("src/proxy.js", "utf8"), /from "\.\/lib\/supabase\/proxy"/);
+  const proxy = fs.readFileSync("src/lib/supabase/proxy.js", "utf8");
+  const guard = "if (!supabaseUrl || !supabaseKey) return protectedPath ? redirectToLogin() : response;";
+  assert.ok(proxy.includes(guard));
+  assert.ok(proxy.indexOf(guard) < proxy.indexOf("createServerClient(supabaseUrl, supabaseKey"));
+});

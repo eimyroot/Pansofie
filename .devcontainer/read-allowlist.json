@@ -1,0 +1,6 @@
+{
+  "README.md": "916fb4297ef1a0afbd8be276676069b86769e800974d39c002532ba776039c34",
+  "package.json": "73752990ea0e25c83d09a53595960f290a2dae34bc64d5e7659a846e95e0bf05",
+  "src/app/page.jsx": "e91b1cbf8d6f4a4482ca8e590c34cdac6b783190092a2544ad9fc7db5c5e3c67",
+  "tests/public-web.test.mjs": "a62c60ab49597c13cd1b742da13d6772f76974ef8e758276c36fcfeb01b76ba9"
+}
